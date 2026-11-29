@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "midnightlurker:cobbled_gloomstone_stairs",
+    "midnightlurker:gloomstone_brick_stairs",
+    "midnightlurker:gloomstone_stairs",
+    "midnightlurker:howling_willow_stairs",
+    "midnightlurker:polished_gloomstone_stairs"
+  ]
+}

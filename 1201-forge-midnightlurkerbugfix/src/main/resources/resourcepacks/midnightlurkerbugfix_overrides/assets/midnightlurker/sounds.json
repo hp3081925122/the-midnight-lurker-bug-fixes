@@ -1,0 +1,1742 @@
+{
+  "ambient.colony": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:ambience_colony",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.colony_mood": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:ambience_colonyrandambience01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:ambience_colonyrandambience02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:ambience_colonyrandambience03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:ambience_colonyrandambience04",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:ambience_colonyrandambience05",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:ambience_colonyrandambience06",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.void": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:void_ambience",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.invisible_jumpscare": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:invisiblejumpscare1",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:invisiblejumpscare2",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:invisiblejumpscare3",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:invisiblejumpscare4",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:invisiblejumpscare5",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:invisiblejumpscare6",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.0dna": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-0dna",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.almost_survived": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt1c-almost",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-almostgotaway",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-almostthere",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-celebrate",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-closecall",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-nearlyhadit",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-nocigar",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1c-soclose",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.autumn": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:seasontaunt-halloween01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween04",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween05",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween06",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween07",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween08",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween09",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween10",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween11",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween12",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween13ihatethistauntsomuchohmygod",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween14",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-halloween15",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.boat": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0c-abandonship",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0c-battleship",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0c-gofish",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0c-rowboat",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0c-sunkyourbattleship",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0c-trap",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.burned": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt08-smellburning",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt08-stopdrop",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt08-toohot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt08-waterbucket",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt08-welldone",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt08-whatscooking",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.dantdm": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-dantdm",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.door": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt00-bargein",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt00-knockknock",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt00-otherthanwood",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt00-pieceofwood",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt00-thoughtadoor",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.drowned": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0b-gotyourpotion",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0b-potion",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0b-sleepingwithdafishes",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0b-waterydeath",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.fall_damage": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt03-downthere",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-embarrassing",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-fallingoff",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-lol",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-splat",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-tryandfocus",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt03-watchwheregoing",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.fnaf": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:raretaunt1987",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.forevermin34": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-forevermin34",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.good_loot": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt28-clockticking",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt28-exploring",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt28-fancy_equipment",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt28-greathaul",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt28-keepinventory",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt28-prepared",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.gun": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt10-calmdown",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt10-letstalk",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt10-pointing",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt10-putdown",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt10-secondamendment",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.hardcore": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt05-bedrockpit",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-cry",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-fornot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-lastlook",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-madatme",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-waste",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-wayoverhead",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt05-wompwomp",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.joshwho": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-josh",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.justthewanderer": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-justthewanderer",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.kihec": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-kihec",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.kill_steal": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt07-bastard",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt07-earned",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt07-sigh",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt07-thatwasmine",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt07-vulture",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.killself": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt09-interesting",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt09-notsure",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt09-thunderbolt",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt09-whytho",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.lightning": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt1b-franklin",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-justhappened",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-lightningrod",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-odds",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-oh",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-replay",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt1b-zeus",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.lord0wnage": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-lord0wnage",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.minecart": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt18-clever",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt18-makeminecartsfasterpls",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt18-onemore",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt18-push",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt18-wastediron",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.next0rm": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-next0rm",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.nillokid": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-nillokid",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.normal": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:taunt-betterluck",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-betterluck2",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-boo",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-boowomp",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-deadagain",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-didscare",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-didscare2",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-effort",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-fatality",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-foundyou",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-gonnacomeback",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-gotcha",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-iwin",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-lose",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-nevermore",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-neverold",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-nicetry",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-nothardcore",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-overestimate",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-popquiz",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-prettybad",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-star",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-suckatthis",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-suckstosuck",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-tip",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:taunt-toobad",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:taunt-toofun",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.notch": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-notch",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.palpers": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-palpers",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.projectile_hit": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt14-comeon",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt14-hurt_1",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt14-hurt",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt14-ifonly",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt14-ricochet",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt14-tickled",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.rare": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:raretaunt15",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt16",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:raretaunt17",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt18",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:raretaunt01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt04",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt05",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt06",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt07",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt08",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt09",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt10",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt11",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt12",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt13",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:raretaunt14",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.riding_horse": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt19-cowboy",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt19-giddyup",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt19-nelly",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt19-noblesteed",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt19-spongebob",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.riding_pig": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt1a-doknow",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1a-mocking",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1a-pigpen",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt1a-ridiculous",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.riding_unknown_mob": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt27-exotic",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt27-feed",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt27-mighty_chariot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt27-neverseen",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt27-uber",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt27-wanted_one",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.shapeshifter": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt04-idiot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt04-offguard",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt04-payattention",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt04-whatsreal",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt04-wordofadvice",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt04-yourface",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.snowball_hit": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt15-notblaze",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt15-seriously",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt15-snowballfight",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt15-throweverything",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.sofanthiell": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-sofanthiell",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.starved": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt06-diedofhungry",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt06-hungerbar",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt06-hungerstrike",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt06-snack",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.switched_peaceful": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt02-amiscary",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt02-beback",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt02-blockgame",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt02-coward",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt02-fromthefog",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt02-funatparties",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt02-haveityourway",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt02-nofun",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt02-whatever",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.th34n0m4ly": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-th34n0m4ly",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.totem": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt29-bewildered",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt29-expected",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt29-nicetry",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt29-nocheating",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt29-shouldcrush",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.underwater": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0a-backstroke",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0a-couldswim",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0a-dolphin",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0a-swimfaster",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0a-thesilence",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.voxla": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-voxla_",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.whirlyram": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-whirlyram",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.winter": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:seasontaunt-christmas01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas04",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas05",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas06",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas07",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:seasontaunt-christmas08",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.xandvieryt": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-xandvieryt",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.taunt.xvivilly": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:usertaunt-xvivilly",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker.tauntfragile_onehit": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt01-didtry",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt01-glassbones",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt01-notfighter",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt01-pathetic",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt01-really",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt01-thatwasit",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt01-tooeasy",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt01-wentdown",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.cutscene": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:lurker_boss_cutscene_audio",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.cutscene_line": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:lurker_boss_phase_cutscene_line1",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:lurker_boss_phase_cutscene_line2",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:lurker_boss_phase_cutscene_line3",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:lurker_boss_phase_cutscene_line4",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.death_explosion": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:boss-deathexplosion",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated1": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-cantkill",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated2": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-cycle",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated3": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-idiot",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated4": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-maledictus",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated5": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-notlikethis",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.defeated6": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossdeath-vessel",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.start": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:boss_start-01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:boss_start-02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:boss_start-03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:boss_start-04",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.start_noarmor": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:boss_summon_noarmor-forgetting",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-naked",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-nohit",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-quick",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-rude",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-stupid",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-suitself",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:boss_summon_noarmor-wantdie",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.fall_damage": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0d-howthehell",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt0d-idiot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0d-pullthatoff",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0d-suchidiot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0d-waterbucket",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0d-what",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.no_hit": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt11-impressive",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt11-notsinglehit",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt11-practice",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt11-talented",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt11-touchgrass",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.one_shot": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0e-anticlimactic",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0e-fight",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0e-grandfinale",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0e-intense",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.playerdown": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt17-anybody",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-brought",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-hopeready",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-lookatthat",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-readytojoin",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-wasteoftime",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-whonext",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt17-yourturn",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.playerdown_normal": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt16-anybody",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt16-brought",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-hopeready",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-lookatthat",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-readytojoin",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-wasteoftime",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-whonext",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt16-yourturn",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.quitted": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt0f-bitoff",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0f-cantfinish",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0f-forgot",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0f-spoonfed",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt0f-turnoff",
+        "stream": true
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.resummon": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:bossresummon-again",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:bossresummon-again2",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:bossresummon-cantgetenough",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:bossresummon-crawlingback",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:bossresummon-encore",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:bossresummon-lolzers",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:bossresummon-welcome",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.slashkill": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt13-cheater",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt13-fightme",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt13-nope",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt13-notgoingdown",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt13-nothappening",
+        "stream": false
+      }
+    ]
+  },
+  "entity.midnight_lurker_boss.taunt.slashkill_norm": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:spectaunt12-cheater",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt12-easily",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt12-fightme",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:spectaunt12-nope",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:spectaunt12-nothappening",
+        "stream": false
+      }
+    ]
+  },
+  "entity.surveyor.fatal_error": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:surveyor-fatalerror",
+        "stream": true
+      }
+    ]
+  },
+  "lurkerchase": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:chase",
+        "stream": true
+      }
+    ]
+  },
+  "lurkerchase2": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:chase2",
+        "stream": true
+      }
+    ]
+  },
+  "lurkerdeath": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:lurker_death",
+        "stream": false
+      }
+    ]
+  },
+  "lurkerhurt": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:lurker_hurt1",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:lurker_hurt2",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:lurker_hurt3",
+        "stream": false
+      },
+      {
+        "name": "midnightlurker:lurker_hurt4",
+        "stream": false
+      }
+    ]
+  },
+  "music.anticipation": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:music_anticipation01",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music_anticipation02",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music_anticipation03",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music_anticipation04",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music_anticipation05",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music-anticipation06",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music-anticipation07",
+        "stream": true
+      },
+      {
+        "name": "midnightlurker:music-anticipation08",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:music_boss",
+        "stream": true
+      }
+    ]
+  },
+  "music.credits": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:music_credits",
+        "stream": true
+      }
+    ]
+  },
+  "music.lurker_chase": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:music_chase",
+        "stream": true
+      }
+    ]
+  },
+  "music.lurker_chase_extended": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "midnightlurker:music_chase_extended",
+        "stream": true
+      }
+    ]
+  }
+}
