@@ -38,7 +38,14 @@ public abstract class PlayerEntersVoidProcedureMixin {
         if (!ProcFixHelper.isTpsFixEnabled()) {
             return;
         }
-        ProcFixHelper.handlePlayerEntersVoid(world, x, y, z, dimension, entity);
+        // 玩家在实际抵达事件中处理。其他实体保留原本进入虚空时的返程门逻辑。
+        if (!(entity instanceof net.minecraft.server.level.ServerPlayer) && world instanceof net.minecraft.server.level.ServerLevel level
+                && level.dimension().equals(Level.OVERWORLD) && ProcFixHelper.THE_VOID_KEY.equals(dimension)) {
+            var target = level.getServer().getLevel(dimension);
+            if (target != null) {
+                ProcFixHelper.ensureReturnGateway(target, net.minecraft.core.BlockPos.containing(x, y, z));
+            }
+        }
         ci.cancel();
     }
 }

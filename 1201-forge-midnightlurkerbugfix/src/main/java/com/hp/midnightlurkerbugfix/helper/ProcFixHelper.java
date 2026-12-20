@@ -545,68 +545,128 @@ public final class ProcFixHelper {
         return result;
     }
 
-    /**
-     * 安全处理玩家进入或离开虚空维度事件。
-     * 消除 300x300x300=2700 万格同步冻结循环，并修复原版返程死代码分支。
-     */
-    public static void handlePlayerEntersVoid(LevelAccessor world, double x, double y, double z, ResourceKey<Level> targetDim, Entity entity) {
-        if (targetDim == null || entity == null || !(world instanceof ServerLevel origLevel)) {
+    // 跨维前的事件可以被取消，只有玩家真正抵达后才允许建门或调整返程位置。
+    public static void onPlayerChangedDimension(net.minecraftforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (!isTpsFixEnabled() || !(event.getEntity() instanceof ServerPlayer player)) {
             return;
         }
-        MinecraftServer server = origLevel.getServer();
-        ResourceKey<Level> currentDim = entity.level().dimension();
-
-        if (currentDim.equals(Level.OVERWORLD) && targetDim.equals(THE_VOID_KEY)) {
-            if (Math.abs(x) >= 128.0 || Math.abs(z) >= 128.0) {
-                ServerLevel voidLevel = server.getLevel(THE_VOID_KEY);
-                if (voidLevel != null) {
-                    boolean portalFound = findLoadedVoidGateway(voidLevel, Mth.floor(x), Mth.floor(y), Mth.floor(z), 16);
-                    if (!portalFound) {
-                        Optional<StructureTemplate> opt = voidLevel.getStructureManager().get(PORTAL_GATEWAY_VOID);
-                        if (opt.isPresent()) {
-                            BlockPos placePos = BlockPos.containing(x - 1.0, y - 1.0, z - 1.0);
-                            opt.get().placeInWorld(
-                                    voidLevel,
-                                    placePos,
-                                    placePos,
-                                    new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
-                                    voidLevel.random,
-                                    3
-                            );
-                        }
-                    }
-                }
-            }
-        } else if (currentDim.equals(THE_VOID_KEY) && targetDim.equals(Level.OVERWORLD)) {
-            // 修复原模组与上方 if 条件完全相同的死代码分支：返主世界时确保安全着陆点
-            ServerLevel overworld = server.getLevel(Level.OVERWORLD);
-            if (overworld != null) {
-                int bx = Mth.floor(x);
-                int by = Mth.floor(y);
-                int bz = Mth.floor(z);
-                boolean deepAirBelow = true;
-                for (int i = 1; i <= 6; i++) {
-                    if (!overworld.isEmptyBlock(new BlockPos(bx, by - i, bz))) {
-                        deepAirBelow = false;
-                        break;
-                    }
-                }
-                boolean suffocating = !overworld.isEmptyBlock(new BlockPos(bx, by, bz))
-                        && !overworld.isEmptyBlock(new BlockPos(bx, by + 1, bz));
-                if (deepAirBelow || suffocating) {
-                    double safeY = overworld.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
-                    entity.teleportTo(x, safeY, z);
-                    if (entity instanceof ServerPlayer sp && sp.connection != null) {
-                        sp.connection.teleport(x, safeY, z, entity.getYRot(), entity.getXRot());
-                    }
+        ServerLevel level = player.serverLevel();
+        if (event.getFrom().equals(Level.OVERWORLD) && event.getTo().equals(THE_VOID_KEY)) {
+            ensureReturnGateway(level, player.blockPosition());
+        } else if (event.getFrom().equals(THE_VOID_KEY) && event.getTo().equals(Level.OVERWORLD)) {
+            Vec3 current = player.position();
+            if (!canLand(level, player, current)) {
+                Vec3 safe = findLanding(level, player, current);
+                if (safe != null) {
+                    player.teleportTo(safe.x, safe.y, safe.z);
                 }
             }
         }
     }
 
-    /**
-     * 仅在已加载区块内以安全半径搜索虚空传送门方块，首次命中立即返回。
-     */
+    public static void ensureReturnGateway(ServerLevel level, BlockPos feet) {
+        if ((Math.abs(feet.getX()) < 128 && Math.abs(feet.getZ()) < 128)
+                || findLoadedVoidGateway(level, feet.getX(), feet.getY(), feet.getZ(), 16)) {
+            return;
+        }
+        BlockPos origin = feet.offset(-1, -1, -1);
+        level.getStructureManager().get(PORTAL_GATEWAY_VOID).ifPresent(template -> {
+            if (canPlaceVoidTemplate(level, origin, template)) {
+                placeVoidTemplate(level, origin, template);
+            } else {
+                MidnightLurkerBugFixMod.LOGGER.debug("Skipped obstructed void gateway at {}", origin);
+            }
+        });
+    }
+
+    public static boolean canPlaceVoidTemplate(ServerLevel level, BlockPos origin, StructureTemplate template) {
+        var size = template.getSize();
+        if (size.getX() < 1 || size.getY() < 1 || size.getZ() < 1) {
+            return false;
+        }
+        BlockPos end = origin.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1);
+        if (!level.isInWorldBounds(origin) || !level.isInWorldBounds(end)
+                || !level.getWorldBorder().isWithinBounds(origin) || !level.getWorldBorder().isWithinBounds(end)) {
+            return false;
+        }
+        // 两个模板的第一层均为黑曜石，允许复用既有底座，空气占位也不能清掉别人的方块。
+        for (BlockPos pos : BlockPos.betweenClosed(origin, end)) {
+            BlockState state = level.getBlockState(pos);
+            if (!state.isAir() && !(pos.getY() == origin.getY() && state.is(Blocks.OBSIDIAN))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static void placeVoidTemplate(ServerLevel level, BlockPos origin, StructureTemplate template) {
+        template.placeInWorld(level, origin, origin,
+                new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
+                level.random, 3);
+    }
+
+    private static boolean hazard(BlockState state) {
+        return !state.getFluidState().isEmpty() || state.is(BlockTags.FIRE) || state.is(BlockTags.CAMPFIRES)
+                || state.is(Blocks.MAGMA_BLOCK) || state.is(Blocks.CACTUS) || state.is(Blocks.POWDER_SNOW)
+                || state.is(Blocks.SWEET_BERRY_BUSH) || state.is(Blocks.WITHER_ROSE);
+    }
+
+    private static boolean hasRoom(ServerLevel level, ServerPlayer player, Vec3 point) {
+        AABB box = player.getBoundingBox().move(point.x - player.getX(), point.y - player.getY(), point.z - player.getZ());
+        BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);
+        BlockPos max = BlockPos.containing(box.maxX - 1.0E-6, box.maxY - 1.0E-6, box.maxZ - 1.0E-6);
+        if (!level.isInWorldBounds(min.below()) || !level.isInWorldBounds(max)
+                || !level.getWorldBorder().isWithinBounds(min) || !level.getWorldBorder().isWithinBounds(max)
+                || !level.noCollision(player, box)) {
+            return false;
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
+            if (hazard(level.getBlockState(pos))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean canLand(ServerLevel level, ServerPlayer player, Vec3 point) {
+        if (!hasRoom(level, player, point)) {
+            return false;
+        }
+        BlockPos ground = BlockPos.containing(point.x, point.y, point.z).below();
+        BlockState state = level.getBlockState(ground);
+        return !hazard(state) && (state.isFaceSturdy(level, ground, Direction.UP)
+                || state.is(MidnightlurkerModBlocks.VOID_GATEWAY_BLOCK.get()));
+    }
+
+    private static Vec3 findLanding(ServerLevel level, ServerPlayer player, Vec3 desired) {
+        if (canLand(level, player, desired)) {
+            return desired;
+        }
+        int x = Mth.floor(desired.x);
+        int y = Mth.floor(desired.y);
+        int z = Mth.floor(desired.z);
+        for (int offset : new int[] {1, -1, 2, -2, -3, -4, -5}) {
+            Vec3 candidate = new Vec3(x + 0.5, y + offset, z + 0.5);
+            if (canLand(level, player, candidate)) {
+                return candidate;
+            }
+        }
+        for (int r = 0; r <= 2; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) {
+                        continue;
+                    }
+                    int height = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x + dx, z + dz);
+                    Vec3 candidate = new Vec3(x + dx + 0.5, height, z + dz + 0.5);
+                    if (canLand(level, player, candidate)) {
+                        return candidate;
+                    }
+                }
+            }
+        }
+        return null;
+    }
     private static boolean findLoadedVoidGateway(ServerLevel level, int cx, int cy, int cz, int radius) {
         Block gatewayBlock = MidnightlurkerModBlocks.VOID_GATEWAY_BLOCK.get();
         int minY = Math.max(level.getMinBuildHeight(), cy - radius);
@@ -647,7 +707,17 @@ public final class ProcFixHelper {
                 ServerLevel voidLevel = server.getLevel(THE_VOID_KEY);
                 if (voidLevel != null) {
                     Vec3 dest = computeSafePortalDestination(voidLevel, player, x, y, z, gatewayBlock, true);
-                    teleportPlayerToDimension(player, THE_VOID_KEY, dest.x, dest.y, dest.z);
+                    if (dest != null) {
+                        teleportPlayerToDimension(player, THE_VOID_KEY, dest.x, dest.y, dest.z);
+                        if (player.level() == voidLevel && voidLevel.isEmptyBlock(player.blockPosition().below())) {
+                            BlockPos origin = player.blockPosition().offset(-1, -1, -1);
+                            voidLevel.getStructureManager().get(PORTAL_PLATE_VOID).ifPresent(plate -> {
+                                if (canPlaceVoidTemplate(voidLevel, origin, plate)) {
+                                    placeVoidTemplate(voidLevel, origin, plate);
+                                }
+                            });
+                        }
+                    }
                 }
                 return;
             }
@@ -662,7 +732,9 @@ public final class ProcFixHelper {
                     ServerLevel overworld = server.getLevel(Level.OVERWORLD);
                     if (overworld != null) {
                         Vec3 dest = computeSafePortalDestination(overworld, player, x, y, z, gatewayBlock, false);
-                        teleportPlayerToDimension(player, Level.OVERWORLD, dest.x, dest.y, dest.z);
+                        if (dest != null) {
+                            teleportPlayerToDimension(player, Level.OVERWORLD, dest.x, dest.y, dest.z);
+                        }
                     }
                 }
             }
@@ -727,40 +799,20 @@ public final class ProcFixHelper {
             }
         }
 
-        int bx = Mth.floor(destX);
-        int by = Mth.floor(destY);
-        int bz = Mth.floor(destZ);
-        int surfaceY = targetLevel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
-
-        boolean sixAirBelow = true;
-        for (int i = 1; i <= 6; i++) {
-            if (!targetLevel.isEmptyBlock(new BlockPos(bx, by - i, bz))) {
-                sixAirBelow = false;
-                break;
+        Vec3 desired = new Vec3(destX, destY, destZ);
+        if (canLand(targetLevel, player, desired)) {
+            return desired;
+        }
+        if (placeVoidPlateIfEmpty && hasRoom(targetLevel, player, desired)
+                && targetLevel.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(destX), Mth.floor(destZ))
+                <= targetLevel.getMinBuildHeight()) {
+            BlockPos origin = BlockPos.containing(destX, destY, destZ).offset(-1, -1, -1);
+            Optional<StructureTemplate> plate = targetLevel.getStructureManager().get(PORTAL_PLATE_VOID);
+            if (plate.isPresent() && canPlaceVoidTemplate(targetLevel, origin, plate.get())) {
+                return desired;
             }
         }
-        boolean blockedAtBody = !targetLevel.isEmptyBlock(new BlockPos(bx, by, bz))
-                && !targetLevel.isEmptyBlock(new BlockPos(bx, by + 1, bz));
-        boolean hasSolidGroundAtSurface = !targetLevel.isEmptyBlock(new BlockPos(bx, surfaceY - 1, bz));
-
-        if ((sixAirBelow && hasSolidGroundAtSurface) || blockedAtBody) {
-            destY = surfaceY;
-        } else if (placeVoidPlateIfEmpty && !hasSolidGroundAtSurface) {
-            // 虚空无落脚地形时放置安全底座模板，使用 get() 避免空缓存污染
-            Optional<StructureTemplate> opt = targetLevel.getStructureManager().get(PORTAL_PLATE_VOID);
-            if (opt.isPresent()) {
-                BlockPos platePos = BlockPos.containing(x - 1.0, y - 1.0, z - 1.0);
-                opt.get().placeInWorld(
-                        targetLevel,
-                        platePos,
-                        platePos,
-                        new StructurePlaceSettings().setRotation(Rotation.NONE).setMirror(Mirror.NONE).setIgnoreEntities(false),
-                        targetLevel.random,
-                        3
-                );
-            }
-        }
-        return new Vec3(destX, destY, destZ);
+        return findLanding(targetLevel, player, desired);
     }
 
     private static void pushEntityOutOfGateway(ServerLevel level, double x, double y, double z, Entity entity, Block gatewayBlock) {
@@ -789,9 +841,6 @@ public final class ProcFixHelper {
             return;
         }
         entity.teleportTo(tx, ty, tz);
-        if (entity instanceof ServerPlayer sp && sp.connection != null) {
-            sp.connection.teleport(tx, ty, tz, entity.getYRot(), entity.getXRot());
-        }
     }
 
     private static void playGatewayRejectEffects(ServerLevel level, double x, double y, double z) {

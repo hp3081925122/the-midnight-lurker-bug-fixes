@@ -2,6 +2,10 @@
 
 Non-invasive bug-fix, stability, security, and performance patch mod for **The Midnight Lurker (`4.0.0-D3-beta`, Minecraft 1.20.1 Forge)**.
 
+## [1.0.1 on CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-midnight-lurker-bug-fixes/files/10465086)
+
+Outcast trades now use independent slots and check the entire payout before a transfer. Void gateways check the full structure footprint and wait for a successful player transfer before placing blocks.
+
 ## Key Fixes
 
 - **Critical Crash & Freeze Repairs**: Eliminates the 27,000,000-block synchronous loop freeze when entering The Void, fixes integer divide-by-zero / `% 0L` crashes in `Void Eye` / `Void Onyx Pickaxe` / `Void Scythe` projectiles, guards null target NPEs in `Omineye`/`Disciple`/`Phantom Head` AI, fixes `MenuStateUpdateMessage` S2C NPE, anvil-rename NPEs on Torn Pages, 3 null-player Overlay NPEs, and dedicated-server client-only class crashes.
@@ -15,4 +19,4 @@ Generated at `config/midnightlurkerbugfix-common.toml` with individual toggles f
 
 ## Full Audit Record
 
-See [扫描与修复记录.md](./扫描与修复记录.md) for the complete 1,507-class audit and 65-item MCreator final verification checklist.
+See [扫描与修复记录.md](./扫描与修复记录.md) for the audit of 1,507 original classes, the 69-item MCreator checklist and the test results.

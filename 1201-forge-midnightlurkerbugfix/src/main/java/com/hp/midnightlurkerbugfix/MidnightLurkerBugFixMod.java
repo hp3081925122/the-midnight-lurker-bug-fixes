@@ -39,6 +39,7 @@ public final class MidnightLurkerBugFixMod {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         modBus.addListener(this::onAddPackFinders);
 
+        MinecraftForge.EVENT_BUS.addListener(com.hp.midnightlurkerbugfix.helper.ProcFixHelper::onPlayerChangedDimension);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStopping);
         MinecraftForge.EVENT_BUS.addListener(this::onServerStopped);
     }

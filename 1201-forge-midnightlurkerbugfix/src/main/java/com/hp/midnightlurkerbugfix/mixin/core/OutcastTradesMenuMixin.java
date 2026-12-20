@@ -2,8 +2,11 @@ package com.hp.midnightlurkerbugfix.mixin.core;
 
 import com.hp.midnightlurkerbugfix.MidnightLurkerBugFixConfig;
 import com.hp.midnightlurkerbugfix.helper.CoreFixHelper;
+import com.hp.midnightlurkerbugfix.helper.OutcastResultSlot;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.mcreator.midnightlurker.world.inventory.OutcastTradesMenu;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,6 +36,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(OutcastTradesMenu.class)
 public abstract class OutcastTradesMenuMixin extends AbstractContainerMenu {
+    @Shadow(remap = false)
+    @Final
+    private Map<Integer, Slot> customSlots;
+
     @Shadow(remap = false)
     @Final
     public Level world;
@@ -71,6 +78,14 @@ public abstract class OutcastTradesMenuMixin extends AbstractContainerMenu {
     @Unique
     private boolean midnightlurkerbugfix$processingTrade;
 
+    // 交互坐标来自村民位置，不能把同格箱子或漏斗当作交易菜单的库存。
+    @Redirect(method = "<init>", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/Level;getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;"))
+    private BlockEntity midnightlurkerbugfix$isolateTradeInventory(Level level, BlockPos pos) {
+        return MidnightLurkerBugFixConfig.getBool(MidnightLurkerBugFixConfig.FIX_CONTAINER_AND_TRADES, true)
+                ? null : level.getBlockEntity(pos);
+    }
+
     protected OutcastTradesMenuMixin(MenuType<?> menuType, int containerId) {
         super(menuType, containerId);
     }
@@ -80,6 +95,13 @@ public abstract class OutcastTradesMenuMixin extends AbstractContainerMenu {
      */
     @Inject(method = "<init>", at = @At("TAIL"))
     private void midnightlurkerbugfix$captureOutcastEntity(int id, Inventory inv, FriendlyByteBuf extraData, CallbackInfo ci) {
+        if (MidnightLurkerBugFixConfig.getBool(MidnightLurkerBugFixConfig.FIX_CONTAINER_AND_TRADES, true)) {
+            Slot output = this.customSlots.get(1);
+            Slot guarded = new OutcastResultSlot((OutcastTradesMenu) (Object) this, output);
+            guarded.index = output.index;
+            this.slots.set(output.index, guarded);
+            this.customSlots.put(1, guarded);
+        }
         if (this.boundEntity == null && this.world != null) {
             this.midnightlurkerbugfix$trackedOutcast = CoreFixHelper.findNearestOutcast(this.world, this.x, this.y, this.z);
         }
@@ -138,7 +160,8 @@ public abstract class OutcastTradesMenuMixin extends AbstractContainerMenu {
             return;
         }
         Slot slot = this.slots.get(index);
-        if (slot == null || !slot.hasItem() || !slot.mayPickup(playerIn)) {
+        if (slot == null || !slot.hasItem() || !slot.mayPickup(playerIn)
+                || (slot instanceof OutcastResultSlot output && !output.fitsInInventory())) {
             cir.setReturnValue(ItemStack.EMPTY);
         }
     }

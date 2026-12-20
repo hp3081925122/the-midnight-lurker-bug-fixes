@@ -1,6 +1,9 @@
 package com.hp.midnightlurkerbugfix.test;
 
 import com.hp.midnightlurkerbugfix.MidnightLurkerBugFixMod;
+import com.hp.midnightlurkerbugfix.helper.ProcFixHelper;
+import net.mcreator.midnightlurker.network.OutcastTradesButtonMessage;
+import net.mcreator.midnightlurker.world.inventory.OutcastTradesMenu;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -56,6 +59,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -88,6 +94,103 @@ public class MidnightLurkerBugFixGameTests {
         player.connection = new ServerGamePacketListenerImpl(server, connection, player);
         player.setPos(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
         return player;
+    }
+
+    @GameTest(template = EMPTY)
+    public static void outcastAtomicTrade(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
+        Container chest = (Container) level.getBlockEntity(pos);
+        chest.setItem(2, new ItemStack(Items.DIAMOND));
+        ServerPlayer player = createMockServerPlayer(level, pos);
+        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+        OutcastTradesMenu menu;
+        try {
+            buf.writeBlockPos(pos);
+            menu = new OutcastTradesMenu(1, player.getInventory(), buf);
+        } finally {
+            buf.release();
+        }
+        player.containerMenu = menu;
+        menu.getSlot(0).set(new ItemStack(MidnightlurkerModItems.DARK_SPINAL_SHARD.get()));
+        OutcastTradesButtonMessage.handleButtonAction(player, 0, pos.getX(), pos.getY(), pos.getZ());
+        if (!chest.getItem(2).is(Items.DIAMOND) || !chest.getItem(0).isEmpty() || menu.getSlot(1).getItem().getCount() != 16) {
+            helper.fail("Trade bound to a nearby chest or failed to update immediately");
+        }
+        ItemStack oldResult = menu.getSlot(1).getItem().copy();
+        OutcastTradesButtonMessage.handleButtonAction(player, 1, pos.getX(), pos.getY(), pos.getZ());
+        if (menu.getSlot(1).hasItem()) {
+            helper.fail("Stale offer after changing the selected trade");
+        }
+        menu.getSlot(1).set(oldResult);
+        if (menu.getSlot(1).mayPickup(player)) {
+            helper.fail("Pickup was allowed without the new price");
+        }
+        OutcastTradesButtonMessage.handleButtonAction(player, 0, pos.getX(), pos.getY(), pos.getZ());
+        for (int i = 0; i < 36; ++i) {
+            player.getInventory().setItem(i, new ItemStack(Items.EMERALD, 64));
+        }
+        player.getInventory().setItem(0, new ItemStack(Items.EMERALD, 63));
+        if (!menu.quickMoveStack(player, 1).isEmpty() || !menu.getSlot(0).hasItem()
+                || player.getInventory().getItem(0).getCount() != 63) {
+            helper.fail("Partial transfer spent currency");
+        }
+        menu.clicked(1, 1, ClickType.PICKUP, player);
+        if (menu.getCarried().getCount() != 16 || !menu.getCarried().is(Items.EMERALD)
+                || menu.getSlot(0).hasItem() || menu.getSlot(1).hasItem()) {
+            helper.fail("Expected one complete payout and one payment");
+        }
+        player.getInventory().setItem(0, ItemStack.EMPTY);
+        menu.getSlot(0).set(new ItemStack(MidnightlurkerModItems.DARK_SPINAL_SHARD.get()));
+        if (menu.quickMoveStack(player, 1).getCount() != 16 || menu.getSlot(0).hasItem()
+                || player.getInventory().getItem(0).getCount() != 16) {
+            helper.fail("A valid shift-click trade did not complete");
+        }
+        MidnightLurkerBugFixMod.LOGGER.debug("Verified isolated outcast inventory and complete payouts");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY)
+    public static void voidGatewayClearance(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        // 测试结构可能生成在地下，使用构建高度上限附近的空域。
+        BlockPos origin = helper.absolutePos(new BlockPos(1, 2, 1)).atY(level.getMaxBuildHeight() - 8);
+        var plate = level.getStructureManager().get(ProcFixHelper.PORTAL_PLATE_VOID).orElseThrow();
+        var gateway = level.getStructureManager().get(ProcFixHelper.PORTAL_GATEWAY_VOID).orElseThrow();
+        BlockPos floor = origin.offset(1, 0, 1);
+        level.setBlock(floor, Blocks.OBSIDIAN.defaultBlockState(), 3);
+        BlockPos obstruction = origin.offset(1, 1, 5);
+        try {
+            if (!ProcFixHelper.canPlaceVoidTemplate(level, origin, gateway)
+                    || !ProcFixHelper.canPlaceVoidTemplate(level, origin, plate)) {
+                helper.fail("Open gateway footprint or existing base rejected");
+            }
+            level.setBlock(obstruction, Blocks.CHEST.defaultBlockState(), 3);
+            if (ProcFixHelper.canPlaceVoidTemplate(level, origin, gateway)
+                    || !ProcFixHelper.canPlaceVoidTemplate(level, origin, plate)) {
+                helper.fail("Gateway did not check the full template independently of its plate");
+            }
+            ServerPlayer player = createMockServerPlayer(level, floor);
+            if (!ProcFixHelper.canLand(level, player, player.position())) {
+                helper.fail("Safe obsidian landing rejected");
+            }
+            level.setBlock(floor.above(2), Blocks.STONE.defaultBlockState(), 3);
+            if (ProcFixHelper.canLand(level, player, player.position())) {
+                helper.fail("A head-only obstruction was missed");
+            }
+            level.setBlock(floor.above(2), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(floor, Blocks.MAGMA_BLOCK.defaultBlockState(), 3);
+            if (ProcFixHelper.canLand(level, player, player.position())
+                    || ProcFixHelper.canPlaceVoidTemplate(level, origin, plate)) {
+                helper.fail("Unsafe floor accepted or overwritten");
+            }
+        } finally {
+            level.setBlock(obstruction, Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(floor.above(2), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(floor, Blocks.AIR.defaultBlockState(), 3);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = EMPTY)
